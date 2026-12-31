@@ -1,0 +1,43 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $notFound := eq .Kind "404" }}
+{{ $title := cond $notFound (printf "%s · %s" (i18n "not_found") .Site.Title) (printf "%s · %s" .Site.Title (i18n "role")) }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ i18n "meta_description" }}">
+{{ if $notFound }}
+<meta name="robots" content="noindex">
+{{ else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+<link rel="alternate" hreflang="x-default" href="{{ (index .AllTranslations 0).Permalink }}">
+{{ end }}
+
+{{ $avatar := resources.Get "images/avatar.jpg" }}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ i18n "meta_description" }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:locale" content="{{ replace .Site.Language.Locale "-" "_" }}">
+<meta property="og:image" content="{{ ($avatar.Fill "512x512 q85").Permalink }}">
+<meta property="og:image:alt" content="{{ i18n "photo_alt" }}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{{ ($avatar.Fill "64x64 q85").RelPermalink }}">
+<link rel="apple-touch-icon" href="{{ ($avatar.Fill "180x180 q85").RelPermalink }}">
+
+{{- /* Runs before first paint, so the stored theme never flashes */}}
+<script>
+  (function () {
+    var stored = null;
+    try { stored = localStorage.getItem("theme"); } catch (e) {}
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.add(stored || (dark ? "dark" : "light"));
+  })();
+</script>
+{{ with resources.Get "css/main.css" }}
+  {{ with resources.ExecuteAsTemplate "css/main.css" $ . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+{{ end }}

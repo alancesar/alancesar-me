@@ -1,0 +1,43 @@
+baseURL: https://alancesar.me/
+title: Alan Cesar
+defaultContentLanguage: pt
+defaultContentLanguageInSubdir: false
+disableKinds: [taxonomy, term, rss, section]
+
+languages:
+  pt:
+    locale: pt-BR
+    label: Português
+    weight: 1
+  en:
+    locale: en-US
+    label: English
+    weight: 2
+
+params:
+  # Read at build time by layouts/_partials/sections/blog.html
+  blogURL: https://alancesar.dev/
+  blogFeed: https://alancesar.dev/index.xml
+  # The footer shows the build year, never earlier than this one
+  copyrightYear: 2027
+  # Catppuccin flavors and color names; hex values come from data/catppuccin.json
+  theme:
+    light: latte
+    dark: mocha
+    roles: # CSS custom property (without --) -> [light color, dark color]
+      bg: [base, base]
+      bg-raised: [mantle, mantle]
+      text: [text, text]
+      text-dim: [subtext1, subtext0]
+      border: [surface0, surface0]
+      accent: [mauve, mauve]
+  social:
+    - name: GitHub
+      url: https://github.com/alancesar
+      icon: github
+    - name: LinkedIn
+      url: https://www.linkedin.com/in/alancesar/
+      icon: linkedin
+    - name: me@alancesar.dev
+      url: mailto:me@alancesar.dev
+      icon: email

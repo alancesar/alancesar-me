@@ -1,0 +1,14 @@
+<div class="project__title">
+  <h3>{{ .name }}</h3>
+  {{ if .self_hosted }}<span class="badge">self-hosted</span>{{ end }}
+</div>
+<div class="project__text">
+  <p>{{ index .text site.Language.Lang }}</p>
+  <p class="project__stack">{{ .stack }}</p>
+</div>
+{{ if or .site .code }}
+<div class="project__actions">
+  {{ with .site }}<a class="button button--primary" href="{{ . }}" aria-label="{{ i18n "open_site" }}: {{ $.name }}">{{ i18n "open_site" }}</a>{{ end }}
+  {{ with .code }}<a class="button" href="{{ . }}" aria-label="{{ i18n "code" }}: {{ $.name }}">{{ i18n "code" }}</a>{{ end }}
+</div>
+{{ end }}

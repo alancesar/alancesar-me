@@ -1,0 +1,37 @@
+{{- /* The feed is read at build time. Any failure only drops the post list: the
+       link to the blog stays and the build goes on. */}}
+{{ $posts := slice }}
+{{ with try (resources.GetRemote site.Params.blogFeed) }}
+  {{ with .Err }}
+    {{ warnf "blog feed unavailable: %s" . }}
+  {{ else with .Value }}
+    {{ with try (. | transform.Unmarshal) }}
+      {{ with .Err }}
+        {{ warnf "blog feed is not valid: %s" . }}
+      {{ else }}
+        {{ with .Value.channel.item }}
+          {{ $posts = cond (reflect.IsSlice .) . (slice .) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ warnf "blog feed not found: %s" site.Params.blogFeed }}
+  {{ end }}
+{{ end }}
+<section class="section section--split" id="blog">
+  <h2>{{ i18n "blog" }}</h2>
+  <div>
+    {{ with $posts }}
+    <ul class="posts">
+      {{ range first 3 . }}
+      {{ $date := time.AsTime .pubDate }}
+      <li>
+        <a href="{{ .link }}" hreflang="pt-BR" lang="pt-BR">{{ .title }}</a>
+        <time datetime="{{ $date.Format "2006-01-02" }}">{{ time.Format ":date_long" $date }}</time>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    <a class="blog-link" href="{{ site.Params.blogURL }}">{{ i18n "read_blog" }}</a>
+  </div>
+</section>

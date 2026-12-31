@@ -1,0 +1,23 @@
+{{ $projects := hugo.Data.projects }}
+<section class="section" id="projects">
+  <h2>{{ i18n "projects" }}</h2>
+  {{ range where $projects "layout" "featured" }}
+  <article class="project project--featured">
+    {{ partial "project-image.html" (dict "project" . "widths" (slice 560 1120) "sizes" "(max-width: 760px) 100vw, 560px") }}
+    <div class="project__info">{{ partial "project-info.html" . }}</div>
+  </article>
+  {{ end }}
+  <div class="project-cards">
+    {{ range where $projects "layout" "card" }}
+    <article class="project">
+      {{ partial "project-image.html" (dict "project" . "widths" (slice 460 920) "sizes" "(max-width: 760px) 100vw, 460px") }}
+      <div class="project__info">{{ partial "project-info.html" . }}</div>
+    </article>
+    {{ end }}
+  </div>
+  <div class="project-rows">
+    {{ range where $projects "layout" "row" }}
+    <article class="project project--row">{{ partial "project-info.html" . }}</article>
+    {{ end }}
+  </div>
+</section>

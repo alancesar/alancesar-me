@@ -1,0 +1,36 @@
+- period: { pt: ago/2026 – hoje, en: Aug 2026 – now }
+  current: true
+  title: { pt: "Staff Engineer, Ebury", en: "Staff Engineer, Ebury" }
+  text:
+    pt: "Sou a referência técnica em câmbio: conduzo decisões de arquitetura e a integração com os sistemas globais. Também transformo demandas complexas de produto em especificações técnicas, faço mentoria dos times e defino as diretrizes para o uso de IA na engenharia."
+    en: "I am the go-to engineer for FX: I drive architecture decisions and the integration with our global systems. I also turn complex product needs into technical specifications, mentor the teams and set the guidelines for using AI in engineering."
+  stack: Go, TypeScript, Pub/Sub, PostgreSQL, Firestore, Kubernetes, GCP, Kafka
+- period: { pt: nov/2022 – ago/2026, en: Nov 2022 – Aug 2026 }
+  title: { pt: "Gerente de Engenharia, Ebury", en: "Engineering Manager, Ebury" }
+  text:
+    pt: "Liderei três times de câmbio, com cerca de 15 pessoas. Com métricas DORA e análise de cycle time, reduzimos o lead time em 30%. A automação de processos manuais diminuiu os incidentes e levou a entrada de um novo parceiro de 2 dias para poucos minutos. Também cuidei de contratação e retenção, e pessoas que mentorei chegaram a posições sêniores e de liderança."
+    en: "I led three FX teams of about 15 people. Using DORA metrics and cycle time analysis, we cut lead time by 30%. Automating manual processes reduced incidents and took the onboarding of a new partner from 2 days to a few minutes. I also worked on hiring and retention, and people I mentored moved into senior and leadership roles."
+- period: { pt: nov/2021 – nov/2022, en: Nov 2021 – Nov 2022 }
+  title: { pt: "Líder Técnico, Ebury", en: "Tech Lead, Ebury" }
+  text:
+    pt: "Liderei a squad responsável pelas APIs de câmbio B2B (onboarding, cotações e operações) e por um portal white-label para parceiros, criado do zero. Projetei serviços 24×7 de alta disponibilidade, com idempotência, webhooks e até 50 transações por segundo. A plataforma foi de 2 para mais de 50 integrações."
+    en: "I led the squad behind the B2B FX APIs (onboarding, pricing and trading) and a white-label partner portal built from scratch. I designed highly available 24×7 services with idempotency, webhooks and up to 50 transactions per second. The platform went from 2 to more than 50 integrations."
+  stack: Go, Node.js, React, Next.js, Pub/Sub, PostgreSQL, Firestore, BigQuery, Kubernetes, GCP
+- period: { pt: out/2020 – out/2021, en: Oct 2020 – Oct 2021 }
+  title: { pt: "Engenheiro de Software Sênior, Pismo", en: "Senior Software Engineer, Pismo" }
+  text:
+    pt: "Trabalhei no time de transações e autorizações, nas integrações com Mastercard e Visa, em que latência e confiabilidade são críticas. Eram sistemas distribuídos e orientados a eventos, em ambiente PCI, com mais de 100 transações por segundo. A plataforma cresceu mais de 600% em volume de transações."
+    en: "I worked on the transactions and authorizations team, on the Mastercard and Visa integrations, where latency and reliability are critical. These were distributed, event-driven systems in a PCI environment, handling more than 100 transactions per second. The platform grew more than 600% in transaction volume."
+  stack: Go, Groovy, DynamoDB, MySQL, SQS, Docker, Kubernetes, AWS
+- period: { pt: jun/2019 – out/2020, en: Jun 2019 – Oct 2020 }
+  title: { pt: "Engenheiro de Software Sênior, Bexs (hoje Ebury)", en: "Senior Software Engineer, Bexs (now Ebury)" }
+  text:
+    pt: "Participei da digitalização do banco e ajudei a construir suas primeiras APIs para parceiros: onboarding, ledger e câmbio como serviço (FXaaS). Também desenvolvi microsserviços orientados a eventos e ferramentas internas de relatórios financeiros e extratos."
+    en: "I took part in the bank's digital transformation and helped build its first partner APIs: onboarding, ledger and FX as a service (FXaaS). I also developed event-driven microservices and internal tools for financial reports and account statements."
+  stack: Go, Node.js, React, DynamoDB, Kubernetes, AWS, GCP, Grafana, Prometheus
+- period: { pt: jan/2014 – mai/2019, en: Jan 2014 – May 2019 }
+  title: { pt: Engenheiro de Software, en: Software Engineer }
+  text:
+    pt: "Na Avenue Code, trabalhei em um projeto internacional de pagamentos, na quebra de um monolito em microsserviços e na integração com clientes europeus no padrão SEPA. Na Matera, atuei no portal do Buscapé, em uma migração para React e Node.js que deixou o deploy 3 vezes mais rápido. Também passei pela CI&T e pela Coopus, onde desenvolvi uma plataforma web usada por mais de 100 clínicas."
+    en: "At Avenue Code, I worked on an international payments project, breaking a monolith into microservices and integrating with European clients through the SEPA standard. At Matera, I worked on the Buscapé portal, in a migration to React and Node.js that made deployments 3 times faster. I was also at CI&T and at Coopus, where I developed a web platform used by more than 100 clinics."
+  stack: Java, Spring, JavaScript, Node.js, React, PostgreSQL, Oracle

@@ -1,0 +1,15 @@
+<section class="hero">
+  <div class="hero__intro">
+    <h1>{{ site.Title }}</h1>
+    <p class="hero__role">{{ i18n "role" }}</p>
+    <p class="hero__lead">{{ i18n "lead" }}</p>
+    <ul class="social">
+      {{ range site.Params.social }}
+      <li><a href="{{ .url }}" rel="me">{{ partial (printf "icons/%s.html" .icon) . }}{{ .name }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ with resources.Get "images/avatar.jpg" }}
+  <img class="hero__photo" src="{{ (.Fill "512x512 webp q85").RelPermalink }}" width="264" height="264" alt="{{ i18n "photo_alt" }}" fetchpriority="high">
+  {{ end }}
+</section>

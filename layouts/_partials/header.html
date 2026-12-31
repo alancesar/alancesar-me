@@ -1,0 +1,18 @@
+{{ $home := site.Home }}
+<header class="site-header">
+  <a class="site-title" href="{{ $home.RelPermalink }}">alancesar.me</a>
+  <div class="site-controls">
+    <nav class="site-nav" aria-label="{{ i18n "sections" }}">
+      {{ range slice "about" "projects" "experience" "blog" }}
+      <a href="{{ $home.RelPermalink }}#{{ . }}">{{ i18n . }}</a>
+      {{ end }}
+    </nav>
+    {{ range $home.Translations }}
+    <a class="language" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" aria-label="{{ i18n "switch_language" }}">{{ upper .Language.Lang }}</a>
+    {{ end }}
+    <button id="theme-toggle" type="button" aria-label="{{ i18n "toggle_theme" }}" title="{{ i18n "toggle_theme" }}">
+      {{ partial "icons/moon.html" . }}
+      {{ partial "icons/sun.html" . }}
+    </button>
+  </div>
+</header>

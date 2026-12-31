@@ -1,0 +1,16 @@
+{{ $lang := site.Language.Lang }}
+<section class="section" id="experience">
+  <h2>{{ i18n "experience" }}</h2>
+  <ol class="timeline">
+    {{ range hugo.Data.experience }}
+    <li{{ if .current }} class="is-current"{{ end }}>
+      <p class="timeline__period">{{ index .period $lang }}</p>
+      <div>
+        <h3>{{ index .title $lang }}</h3>
+        <p>{{ index .text $lang }}</p>
+        {{ with .stack }}<p class="timeline__stack">{{ . }}</p>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+</section>

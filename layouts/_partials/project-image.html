@@ -1,0 +1,11 @@
+{{- /* Context: project (entry of data/projects.yaml), widths (ascending pixels), sizes */}}
+{{ $image := resources.Get .project.image }}
+{{ if not $image }}{{ errorf "missing image %q for project %q" .project.image .project.name }}{{ end }}
+{{ $srcset := slice }}
+{{ $src := "" }}
+{{ range .widths }}
+  {{ $resized := $image.Resize (printf "%dx webp q85" .) }}
+  {{ $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink .) }}
+  {{ $src = $resized }}
+{{ end }}
+<img class="project__image" src="{{ $src.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}" width="{{ $src.Width }}" height="{{ $src.Height }}" alt="{{ index .project.alt site.Language.Lang }}" loading="lazy">

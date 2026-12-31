@@ -1,0 +1,25 @@
+<section class="section section--split" id="about">
+  <h2>{{ i18n "about" }}</h2>
+  <div class="about">
+    <div class="about__bio">{{ .Content }}</div>
+    <dl class="facts">
+      {{ range $fact := .Params.facts }}
+      <div>
+        <dt>{{ .label }}</dt>
+        <dd>
+          {{ with .entries }}
+          <ul class="entries">
+            {{ range . }}<li>{{ .title }}<span>{{ .detail }}</span></li>{{ end }}
+          </ul>
+          {{ end }}
+          {{ with .pairs }}
+          <dl class="pairs{{ if $fact.stacked }} pairs--stacked{{ end }}">
+            {{ range . }}<div><dt>{{ .name }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+          </dl>
+          {{ end }}
+        </dd>
+      </div>
+      {{ end }}
+    </dl>
+  </div>
+</section>

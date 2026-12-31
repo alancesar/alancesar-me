@@ -1,0 +1,77 @@
+# layout: featured (screenshot beside the text), card (screenshot above) or row (text only).
+# Without `code` or `site`, the matching button is not rendered.
+- name: Almanaque
+  layout: featured
+  image: images/almanaque.png
+  site: https://almanaque.alancesar.com
+  code: https://github.com/alancesar/almanaque
+  stack: Go, React, PostgreSQL, Redis
+  text:
+    pt: Todos os jogos e gols das Copas do Mundo masculinas e femininas, desde 1930, coletados por um pipeline em Go.
+    en: Every match and every goal from the men's and women's World Cups since 1930, collected by a Go pipeline.
+  alt:
+    pt: Página inicial do Almanaque, com os números das Copas do Mundo feminina e masculina
+    en: Almanaque home page, with figures for the women's and men's World Cups
+- name: ReciPin
+  layout: featured
+  image: images/recipin.png
+  site: https://recipin.alancesar.com
+  code: https://github.com/alancesar/recipin
+  stack: Python, FastAPI, React, PostgreSQL
+  text:
+    pt: Cole o link de uma receita e guarde só os ingredientes, o preparo e a foto, sem a história que vem antes.
+    en: Paste a recipe link and keep only the ingredients, the steps and the photo, without the story that comes first.
+  alt:
+    pt: Biblioteca do ReciPin, com um bolo de cenoura em destaque e outras três receitas
+    en: ReciPin library, with a carrot cake featured next to three other recipes
+- name: gobrew
+  layout: featured
+  image: images/gobrew.png
+  self_hosted: true
+  code: https://github.com/alancesar/gobrew
+  stack: Go, React, PostgreSQL
+  text:
+    pt: "Calculadora e diário de bordo para quem faz cerveja em casa: da receita à degustação, com cada lote comparado ao que foi planejado."
+    en: "A calculator and logbook for homebrewers: from the recipe to the tasting, with every batch compared to the plan."
+  alt:
+    pt: Fermentação de uma IPA no gobrew, com a curva de gravidade, a temperatura e os eventos do lote
+    en: Fermentation of an IPA in gobrew, with the gravity curve, the temperature and the batch events
+- name: Lume
+  layout: card
+  image: images/lume.png
+  self_hosted: true
+  code: https://github.com/alancesar/lume
+  stack: Python, FastAPI, React, SQLite
+  text:
+    pt: Controla lâmpadas Tuya pela rede local. A nuvem só aparece uma vez, no cadastro das lâmpadas.
+    en: Controls Tuya lamps over the local network. The cloud is only needed once, to register the lamps.
+  alt:
+    pt: Tela inicial do Lume, com os cômodos da casa e controles de brilho e cor para cada lâmpada
+    en: Lume home screen, with the rooms of the house and brightness and color controls for each lamp
+- name: Cédula
+  layout: card
+  image: images/cedula.png
+  self_hosted: true
+  code: https://github.com/alancesar/cedula
+  stack: Python, FastAPI, React, SQLite
+  text:
+    pt: Mostra para onde foi o dinheiro do cartão. Lê a fatura do Nubank e guarda tudo no seu computador.
+    en: Shows where your credit card money went. Reads Nubank statements and keeps them on your computer.
+  alt:
+    pt: Análise do mês na Cédula, com o total da fatura desenhado como uma nota de dinheiro
+    en: Monthly analysis in Cédula, with the statement total drawn as a banknote
+- name: ai-setup
+  layout: row
+  code: https://github.com/alancesar/ai-setup
+  stack: Shell, Markdown
+  text:
+    pt: Skills e subagentes que uso com Claude Code, Gemini e Codex.
+    en: Skills and subagents I use with Claude Code, Gemini and Codex.
+- name: design-patterns
+  layout: row
+  site: https://designpatterns.alancesar.dev
+  code: https://github.com/alancesar/design-patterns
+  stack: TypeScript, React, Docusaurus
+  text:
+    pt: Wiki de padrões de software, do GoF a sistemas distribuídos, com exemplos em Java, Python e Go.
+    en: A wiki of software patterns, from GoF to distributed systems, with examples in Java, Python and Go.
